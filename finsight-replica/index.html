@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finsight Replica</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-icon">F</div>
+          <span>Finsight</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+      </header>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-tab="home">🏠 Home</button>
+        <button class="nav-item" data-tab="goals">🎯 Goals</button>
+        <button class="nav-item" data-tab="calculators">📈 Calculators</button>
+        <button class="nav-item" data-tab="fire">🔥 FIRE</button>
+        <button class="nav-item" data-tab="insurance">🛡️ Insurance</button>
+        <button class="nav-item" data-tab="emergency">🚨 Emergency Fund</button>
+      </nav>
+
+      <main class="content">
+        <div class="tab-panel active" data-tab-panel="home">
+          <section class="intro-card">
+            <div class="intro-copy">
+              <div class="profile-badge">👤</div>
+              <div>
+                <p class="intro-text">
+                  You're viewing a sample profile for <strong>Arjun, 34, Bengaluru</strong>. Fill in your details across sections to see your real Financial Health Score.
+                </p>
+              </div>
+            </div>
+            <button class="primary-button" id="startGoals" data-tab="goals">Start with Goals →</button>
+          </section>
+
+          <section class="score-panel">
+            <div class="score-summary">
+              <div class="score-header">
+                <div>
+                  <p class="score-label">Overall Financial Health Score</p>
+                  <h1 class="score-value">63<span>/100</span></h1>
+                  <p class="score-status">⚠️ Moderate — some gaps to address</p>
+                </div>
+              </div>
+              <div class="score-actions">
+                <button class="secondary-button" id="savePng">⬇️ Save as PNG</button>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 63%"></div>
+              </div>
+              <div class="progress-axis">
+                <span>0</span>
+                <span>50</span>
+                <span>100</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="cards-grid">
+            <article class="health-card green-card">
+              <div class="card-top">
+                <div class="card-icon">🎯</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>Goal Planning</h2>
+              <p class="card-detail">3 goals set · On track</p>
+              <div class="card-score">82</div>
+            </article>
+
+            <article class="health-card orange-card">
+              <div class="card-top">
+                <div class="card-icon">🚨</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>Emergency Fund</h2>
+              <p class="card-detail">2.1 months covered · Need 6</p>
+              <div class="card-score">54</div>
+            </article>
+
+            <article class="health-card red-card">
+              <div class="card-top">
+                <div class="card-icon">🛡️</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>Insurance Coverage</h2>
+              <p class="card-detail">Significant gap detected</p>
+              <div class="card-score">31</div>
+            </article>
+
+            <article class="health-card yellow-card">
+              <div class="card-top">
+                <div class="card-icon">🔥</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>FIRE Readiness</h2>
+              <p class="card-detail">On track for age 55</p>
+              <div class="card-score">71</div>
+            </article>
+
+            <article class="health-card blue-card">
+              <div class="card-top">
+                <div class="card-icon">📊</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>Debt Load</h2>
+              <p class="card-detail">EMI is 28% of income</p>
+              <div class="card-score">60</div>
+            </article>
+
+            <article class="health-card teal-card">
+              <div class="card-top">
+                <div class="card-icon">📈</div>
+                <span class="card-chip">Sample data</span>
+              </div>
+              <h2>Wealth Growth</h2>
+              <p class="card-detail">SIP active · Good rate</p>
+              <div class="card-score">78</div>
+            </article>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="goals">
+          <section class="section-header">
+            <h1>Goals</h1>
+            <p>Track your active targets, progress, and monthly contributions.</p>
+          </section>
+          <section class="form-grid">
+            <div class="form-card">
+              <h3>Goal inputs</h3>
+              <div class="form-group">
+                <label for="goalsCount">Goals set</label>
+                <input id="goalsCount" type="number" min="0" value="3" />
+              </div>
+              <div class="form-group">
+                <label for="goalsCompleted">Goals completed</label>
+                <input id="goalsCompleted" type="number" min="0" value="1" />
+              </div>
+              <div class="form-group">
+                <label for="monthlyGoalContribution">Monthly goal contribution (₹)</label>
+                <input id="monthlyGoalContribution" type="number" min="0" value="15000" />
+              </div>
+            </div>
+
+            <div class="result-card">
+              <h2>Goal health</h2>
+              <p class="result-value" id="goalsCompletionRate">67%</p>
+              <p class="result-label" id="goalsStatus">On track</p>
+              <p class="result-copy" id="goalsSummary">3 of 3 goals completed, ₹15,000 monthly contribution.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="calculators">
+          <section class="section-header">
+            <h1>Calculators</h1>
+            <p>Estimate EMI payments and monthly investment requirements.</p>
+          </section>
+          <section class="form-grid">
+            <div class="form-card">
+              <h3>EMI Calculator</h3>
+              <div class="form-group">
+                <label for="emiPrincipal">Loan amount (₹)</label>
+                <input id="emiPrincipal" type="number" min="0" value="1000000" />
+              </div>
+              <div class="form-group">
+                <label for="emiRate">Annual interest rate (%)</label>
+                <input id="emiRate" type="number" min="0" step="0.1" value="8.5" />
+              </div>
+              <div class="form-group">
+                <label for="emiTenure">Tenure (years)</label>
+                <input id="emiTenure" type="number" min="1" value="20" />
+              </div>
+              <p class="result-output">Monthly EMI: <strong id="emiResult">₹8,647</strong></p>
+            </div>
+
+            <div class="form-card">
+              <h3>SIP Calculator</h3>
+              <div class="form-group">
+                <label for="sipTarget">Target corpus (₹)</label>
+                <input id="sipTarget" type="number" min="0" value="3000000" />
+              </div>
+              <div class="form-group">
+                <label for="sipYears">Time horizon (years)</label>
+                <input id="sipYears" type="number" min="1" value="20" />
+              </div>
+              <div class="form-group">
+                <label for="sipReturn">Expected annual return (%)</label>
+                <input id="sipReturn" type="number" min="0" step="0.1" value="12" />
+              </div>
+              <p class="result-output">Monthly SIP: <strong id="sipResult">₹12,086</strong></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="fire">
+          <section class="section-header">
+            <h1>FIRE</h1>
+            <p>Enter your retirement assumptions and get a projected FIRE number.</p>
+          </section>
+          <section class="form-grid">
+            <div class="form-card">
+              <h3>Your details</h3>
+              <div class="form-group">
+                <label for="fireCurrentAge">Current age</label>
+                <input id="fireCurrentAge" type="number" min="18" value="30" />
+              </div>
+              <div class="form-group">
+                <label for="fireTargetAge">Target retirement age</label>
+                <input id="fireTargetAge" type="number" min="25" value="50" />
+              </div>
+              <div class="form-group">
+                <label for="fireMonthlyExpenses">Monthly expenses today (₹)</label>
+                <input id="fireMonthlyExpenses" type="number" min="0" value="60000" />
+              </div>
+              <div class="form-group small-group">
+                <label for="fireInflation">Expected inflation (%)</label>
+                <input id="fireInflation" type="number" min="0" step="0.1" value="6" />
+              </div>
+              <div class="form-group small-group">
+                <label for="fireAnnualReturn">Annual return before retirement (%)</label>
+                <input id="fireAnnualReturn" type="number" min="0" step="0.1" value="12" />
+              </div>
+              <div class="form-group small-group">
+                <label for="firePostReturn">Post-retirement return (%)</label>
+                <input id="firePostReturn" type="number" min="0" step="0.1" value="7" />
+              </div>
+              <div class="form-group">
+                <label for="fireCurrentSavings">Current savings (₹)</label>
+                <input id="fireCurrentSavings" type="number" min="0" value="500000" />
+              </div>
+            </div>
+
+            <div class="result-card">
+              <h2>FIRE projection</h2>
+              <p class="result-value" id="fireCorpus">₹3.30Cr</p>
+              <p class="result-label" id="fireStatus">On track for age 50</p>
+              <div class="mini-grid">
+                <div>
+                  <p class="mini-label">Years to retirement</p>
+                  <p class="mini-value" id="fireYears">20 yrs</p>
+                </div>
+                <div>
+                  <p class="mini-label">Monthly SIP needed</p>
+                  <p class="mini-value" id="fireSip">₹28,470</p>
+                </div>
+                <div>
+                  <p class="mini-label">Expenses at retirement</p>
+                  <p class="mini-value" id="fireExpensesRet">₹1.92L/mo</p>
+                </div>
+                <div>
+                  <p class="mini-label">Current savings grown</p>
+                  <p class="mini-value" id="fireSavingsGrown">₹48.23L</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="insurance">
+          <section class="section-header">
+            <h1>Insurance</h1>
+            <p>Enter your cover amounts to identify gaps in protection.</p>
+          </section>
+          <section class="form-grid">
+            <div class="form-card">
+              <h3>Coverage details</h3>
+              <div class="form-group">
+                <label for="currentLifeCover">Current life cover (₹)</label>
+                <input id="currentLifeCover" type="number" min="0" value="1000000" />
+              </div>
+              <div class="form-group">
+                <label for="recommendedLifeCover">Recommended life cover (₹)</label>
+                <input id="recommendedLifeCover" type="number" min="0" value="3000000" />
+              </div>
+              <div class="form-group">
+                <label for="currentHealthCover">Current health cover (₹)</label>
+                <input id="currentHealthCover" type="number" min="0" value="300000" />
+              </div>
+              <div class="form-group">
+                <label for="recommendedHealthCover">Recommended health cover (₹)</label>
+                <input id="recommendedHealthCover" type="number" min="0" value="700000" />
+              </div>
+            </div>
+
+            <div class="result-card">
+              <h2>Protection gap</h2>
+              <p class="result-value" id="insuranceScore">61%</p>
+              <p class="result-label" id="insuranceStatus">Moderate coverage</p>
+              <div class="mini-grid">
+                <div>
+                  <p class="mini-label">Life cover gap</p>
+                  <p class="mini-value" id="lifeGap">₹20.00L</p>
+                </div>
+                <div>
+                  <p class="mini-label">Health cover gap</p>
+                  <p class="mini-value" id="healthGap">₹40.00L</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="emergency">
+          <section class="section-header">
+            <h1>Emergency Fund</h1>
+            <p>See how many months your emergency savings would cover.</p>
+          </section>
+          <section class="form-grid">
+            <div class="form-card">
+              <h3>Fund inputs</h3>
+              <div class="form-group">
+                <label for="emergencyExpenses">Monthly expenses (₹)</label>
+                <input id="emergencyExpenses" type="number" min="0" value="60000" />
+              </div>
+              <div class="form-group">
+                <label for="emergencySavings">Emergency savings (₹)</label>
+                <input id="emergencySavings" type="number" min="0" value="125000" />
+              </div>
+              <div class="form-group">
+                <label for="emergencyTargetMonths">Target months</label>
+                <input id="emergencyTargetMonths" type="number" min="1" value="6" />
+              </div>
+            </div>
+
+            <div class="result-card">
+              <h2>Fund status</h2>
+              <p class="result-value" id="emergencyMonthsCovered">2.1 months</p>
+              <p class="result-label" id="emergencyStatus">Need more savings</p>
+              <div class="mini-grid">
+                <div>
+                  <p class="mini-label">Recommended fund</p>
+                  <p class="mini-value" id="emergencyTargetAmount">₹3.60L</p>
+                </div>
+                <div>
+                  <p class="mini-label">Fund gap</p>
+                  <p class="mini-value" id="emergencyGap">₹2.35L</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <p>For educational purposes only. Does not constitute financial advice.</p>
+        <p>Built by Tarun</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

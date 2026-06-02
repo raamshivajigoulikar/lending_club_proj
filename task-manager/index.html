@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="app-title">Task Manager</h1>
+      <p class="app-sub">Add, complete and remove tasks — responsive & accessible</p>
+    </header>
+
+    <main id="main" class="app-main">
+      <section aria-labelledby="add-task-heading" class="add-section">
+        <h2 id="add-task-heading">Add a task</h2>
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <label for="taskInput" class="visually-hidden">Task description</label>
+          <input id="taskInput" name="task" type="text" inputmode="text" placeholder="What needs to be done?" required aria-required="true">
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="tasks-heading" class="tasks-section">
+        <h2 id="tasks-heading">Your tasks</h2>
+        <div class="tasks-meta">
+          <p id="taskCount" aria-live="polite">0 tasks</p>
+          <div class="controls">
+            <button id="clearCompleted" class="btn">Clear completed</button>
+            <button id="clearAll" class="btn">Clear all</button>
+          </div>
+        </div>
+
+        <ul id="tasksList" class="tasks-list" aria-live="polite" aria-label="Task list"></ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for accessibility — use keyboard to navigate. Data stored locally in your browser.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
